@@ -2,7 +2,30 @@
   <img src="assets/icon_256.png" alt="Orta Recompiled" width="160">
 </p>
 
-# Orta Recompiled
+<h1 align="center">Orta Recompiled</h1>
+
+<p align="center">
+  <b>Panzer Dragoon Orta (Xbox, PAL) as a native game for Windows and Linux - rebuilt from its own code on your PC.</b>
+</p>
+
+<p align="center">
+  <a href="https://github.com/almost-drowned-rat/Orta-Recompiled/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/almost-drowned-rat/Orta-Recompiled?label=release"></a>
+  <a href="https://github.com/almost-drowned-rat/Orta-Recompiled-Android/releases/latest"><img alt="Android" src="https://img.shields.io/github/v/release/almost-drowned-rat/Orta-Recompiled-Android?label=android"></a>
+  <img alt="Windows | Linux" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-informational">
+  <img alt="Vulkan 1.3" src="https://img.shields.io/badge/renderer-Vulkan%201.3-red">
+  <a href="LICENSE"><img alt="GPL-3.0-or-later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-green"></a>
+</p>
+
+<p align="center">
+  <a href="#highlights">Highlights</a> ·
+  <a href="#play-in-three-steps">Play in three steps</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#getting-started">Download</a> ·
+  <a href="#features-in-detail">Features</a> ·
+  <a href="#controls">Controls</a> ·
+  <a href="#building-from-source">Building</a> ·
+  <a href="https://github.com/almost-drowned-rat/Orta-Recompiled-Android">Android</a>
+</p>
 
 A static recompilation of *Panzer Dragoon Orta* (Xbox, Europe / PAL) into native PC code, with a Vulkan renderer and a
 set of modern extras: higher resolutions, the game's own widescreen mode, antialiasing, button remapping and a full
@@ -22,6 +45,44 @@ settings menu inside the game.
 > end credits - I played it through myself. If you still find a bug, please report it as an issue, I will try to fix each one as fast as I can.
 > **Android:** an app of its own, with its own version numbers - [Orta Recompiled for Android](https://github.com/almost-drowned-rat/Orta-Recompiled-Android)
 > ([download](https://github.com/almost-drowned-rat/Orta-Recompiled-Android/releases/latest)).
+
+## Highlights
+
+| | | |
+|---|---|---|
+| ⚙️ | **Native port** | - the original Xbox code translated to C ahead of time<br>- compiled for your PC, no CPU emulation at run time<br>- Vulkan 1.3 renderer, SDL3 for window, input and audio<br>- the game's own sound engine on an emulated audio chip<br>- built on your PC from your own disc |
+| 🖥️ | **Resolution and widescreen** | - render resolution from the original 480 lines up to 5x (1080p, 1440p, 4K)<br>- 4:3, 16:9, 16:10 and 21:9 - never stretched<br>- 16:9 is the game's own widescreen mode<br>- 21:9 at your monitor's exact ratio<br>- no black bars in gameplay at any aspect ratio<br>- field of view: original or wider by +5 up to +30 |
+| ✨ | **Post processing** | - antialiasing: FXAA, SMAA, MSAA 2x or 4x<br>- MSAA smooths the whole 3D scene<br>- anisotropic filter up to 16x<br>- optional bloom with a strength from 1 to 10<br>- upscaling with AMD FSR 1.0 (preset and sharpness)<br>- the game's own brightness and contrast |
+| ⚡ | **Smooth play** | - far fewer shader stutters: a shipped list of the game's shaders, built at the start<br>- SHADER COMPILE HYBRID: a stand-in shader draws until the real one is built<br>- on-screen FPS, frame time and game speed<br>- V-Sync<br>- frame pacing picked for your display by itself<br>- the game runs at its original 60 fps |
+| 🔊 | **Sound** | - the game's own sound engine and effects mix<br>- SPEAKERS: stereo or 5.1 (the game's own surround mix)<br>- 5.1 applies after a restart and needs a 5.1 output device<br>- the game's own volumes |
+| 🎮 | **Controls** | - gamepads out of the box via SDL3, with the game's own vibration<br>- keyboard and every gamepad (Xbox, PlayStation, Switch, generic) remappable per device<br>- identical pads share one mapping<br>- a bad mapping can never lock you out of the menus<br>- MENU BUTTONS: A confirms / B cancels in menus whatever the mapping says |
+| 📋 | **Settings in the game** | - everything in the game's own OPTIONS menu, no external tool<br>- RECOMP OPTIONS in pages: POST PROCESSING, DISPLAY, PERFORMANCE, RENDERING<br>- Y puts the selected line back to its default<br>- EXIT GAME in the main and the pause menu<br>- every change kept, also after a restart |
+| 🌍 | **Languages** | - English, German, French, Spanish, Italian<br>- Japanese (the European disc carries the complete Japanese text)<br>- SYSTEM follows the Windows language<br>- the game's own lines keep their language, new lines are in English |
+| 📦 | **Installer built in** | - one setup window: your disc image and the install folder, then **Go**<br>- the image is checked, extracted and verified<br>- a wrong game or an unsupported version is refused with a clear message<br>- your disc image is never changed or deleted<br>- the compiler ships with the release, no internet needed |
+| 📁 | **Everything in one folder** | - movable, even to a USB stick<br>- nothing written outside it<br>- no registry, no AppData, no shortcuts, no temp files left behind<br>- on Linux nothing in `~/.config` or `~/.local/share` |
+| 🎬 | **Extras** | - playable from the first episode to the end credits<br>- your own boot animation before the game (`media/boot.mpg`)<br>- F12 screenshots<br>- every setting can be forced for one run with `ORTA_<SETTING>`<br>- `--repair` builds everything again, saves untouched |
+| 📱 | **Android** | - an app of its own, with its own version numbers<br>- touch controls with touch aiming<br>- gamepads and a handheld's own controls<br>- [Orta Recompiled for Android](https://github.com/almost-drowned-rat/Orta-Recompiled-Android) |
+
+## Play in three steps
+
+1. **Download** the build for your system from [Releases](https://github.com/almost-drowned-rat/Orta-Recompiled/releases/latest) (or the [Android app](https://github.com/almost-drowned-rat/Orta-Recompiled-Android/releases/latest)).
+2. **Start it and pick your disc image** - your own *Panzer Dragoon Orta* (Europe / PAL) - and the folder to install into.
+3. **Wait a few minutes once** while your game is built - then play. Every later start goes straight in.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Your disc image<br/>(Europe / PAL)"] --> B["Check, extract<br/>and verify"]
+    B --> C["Translate<br/>Xbox code to C"]
+    C --> D["Compile<br/>for your PC"]
+    D --> E["Native Orta<br/>Vulkan + SDL3"]
+```
+
+The original Xbox code is translated to C ahead of time and compiled on your PC at the first start - a few minutes,
+only once; the translator and the compiler ship inside the release, nothing is downloaded. Around the game's own code
+everything is new: the Vulkan renderer, SDL3 for window, input and audio, and the settings menu. Because the game is
+built on your machine from your own disc, neither the game's code nor its data are shipped here.
 
 ---
 
@@ -73,79 +134,9 @@ interpolation, Lossless Scaling frame generation). Both target the USA version; 
 
 ---
 
-## Features
-
-### Native port, no emulator
-- The original Xbox code is translated to C ahead of time and compiled for the PC – no CPU emulation at run time.
-- **Vulkan 1.3** renderer, **SDL3** for window, input and audio, plain **C** code.
-- The game's own sound engine runs on an emulated audio chip, with the game's own effects mix.
-
-### Rearranged menus
-- **Main menu:** CONTINUE, NEW GAME, PANDORA'S BOX, OPTIONS, **EXIT GAME** (asks before it quits). The practice
-  missions moved into OPTIONS.
-- **Pause menu:** CONTINUE, RETRY, **EXIT GAME** (asks with the game's own dialog), SAVE & QUIT, QUIT GAME - aiming
-  and vibration are set in OPTIONS only.
-- New lines are in English in every language; the game's own lines keep their language.
-
-### Rearranged options menu
-Everything is set inside the game's own **OPTIONS** menu – no external tool, no overlay. **Y puts the selected line
-back to its default** - only that line. Every change is kept when you leave the menu, also after a restart.
-
-| Entry | What it does |
-|---|---|
-| **PRACTICE** | The game's practice missions (flying, aiming, dragon forms). |
-| **SOUND** | The game's own volumes, and **SPEAKERS**: stereo or 5.1 (the game's own surround mix; applies after a restart, needs a 5.1 output device). |
-| **CONTROLS** | AIMING (normal / inverted), VIBRATION, **BUTTON MAPPING** (keyboard or controller, then remap its buttons) and **MENU BUTTONS** (FIXED: A confirms / B cancels in menus whatever the mapping says - the default; AS MAPPED: menus follow the mapping). |
-| **RECOMP OPTIONS** | All port settings (see below). |
-
-### RECOMP OPTIONS
-Changes are saved immediately. Settings that need a restart are marked, and leaving the menu asks **RESTART NEEDED**.
-
-| Page | Settings |
-|---|---|
-| **Post processing** | The picture settings, all applied at once: **brightness and contrast** (the game's own, now visible on the PC screen), **antialiasing** (off, FXAA (default), SMAA, MSAA 2x, MSAA 4x - MSAA smooths the whole 3D scene), **anisotropic filter** (off up to 16x), **bloom** (off by default; a glow around bright light, not on the console) with a **bloom strength** from 1 to 10, and **upscaling**: bilinear (default) or **AMD FSR 1.0** - with FSR two more lines appear, the **preset** (quality, balanced, performance: the internal resolution) and the **sharpness** (low to max) |
-| **Display** | **Display mode** (borderless (default), fullscreen (exclusive), windowed – window size and position are remembered), **render resolution** (from the original 480 lines up to 5x, e.g. 1080p, 1440p, 4K – independent of the window size; set by the FSR preset while FSR is on), **aspect ratio** (4:3, 16:9, 16:10 or 21:9 – 16:9 is the game's own widescreen mode; 16:10 and 21:9 widen the view further, the HUD moves to the screen edges; never stretched) and **field of view** (original, or wider by +5 up to +30) |
-| **Performance** | **V-Sync**, and three on-screen counters, each on or off: **FPS**, **frame time** (the longest frame of the last half second) and **game speed** (100 % = as fast as the console; it drops when the game stalls). The game runs at its original 60 fps |
-| **Rendering** | **Shader compile**: HYBRID (default - a quick stand-in shader draws until the real one is built, so nothing is left out and nothing waits), WAIT, SKIP or OFF; **shader notice** (a small "building shaders" note in the corner, on by default) |
-| **Language** | System (follows Windows), English, German, French, Spanish, Italian, Japanese (the European disc carries the complete Japanese text) |
-| **Boot animation** | Plays your own intro video before the game, for example the original Xbox boot animation ;) |
-
-**F12** saves a screenshot into `screenshots\`. Frame pacing is no menu line any more: the port picks the best mode
-for your display by itself; `frame_pacing=` in `saves\settings.ini` can still force one (`display+paced`,
-`timer+paced`, ...).
-
-### Widescreen (16:9, 16:10, 21:9)
-- Panzer Dragoon Orta has its own 16:9 mode; ASPECT RATIO 16:9 switches the game to it - menus included.
-- 16:10 and 21:9 build on it: more of the world at the sides, the HUD (health, gauges, radar) at the screen edges,
-  text lines kept whole. 21:9 takes your monitor's exact ratio (e.g. 3440x1440 or 2560x1080).
-- **No black bars in gameplay, at every aspect ratio:** the console version leaves 16 lines black at the top and
-  the bottom (hidden by the overscan of a CRT TV). Here the 3D fills the whole height instead - you see a bit more
-  of the world above and below, nothing is stretched (#8). Menus and movies keep their own layout.
-- The mouse cursor hides itself over the game window after 2 seconds without movement.
-- The game arranges some screens differently at 4:3 and 16:9 (e.g. the options background: a dense cloud layer at
-  4:3, a large relief with thin clouds at 16:9) - both are the game's own layouts.
-
-### Button remapping
-- Keyboard and every gamepad (Xbox, PlayStation, Switch, generic) can be remapped per device; identical pads share
-  one mapping.
-- The menus always stay usable with the default layout, so a bad mapping can never lock you out.
-
-### Everything in one folder
-- The port runs from one folder that can be moved or copied anywhere – even to a USB stick.
-- **Nothing is written outside it:** no registry, no AppData, no shortcuts, no temp files left behind.
-
-### Installer built in
-- A small setup window (Windows 95's look on Windows, Windows 2000's on Linux) asks for two things: your disc image
-  and the folder to install into. **Go** builds the game there, the progress in the same window, and then starts it.
-  Quitting during the installation asks first and stops cleanly. Your disc image is only read - it is never changed
-  or deleted, wherever it lies (since v1.2.1 also when you put it into `game\`).
-- The image is checked, extracted and verified; a wrong game or an unsupported version is refused with a clear
-  message.
-- No GPU with Vulkan 1.3? The setup and the game say so at once, with an apology, instead of crashing.
-
----
-
 ## Getting started
+
+Download the latest release from [Releases](https://github.com/almost-drowned-rat/Orta-Recompiled/releases).
 
 ### Requirements
 - Windows 10/11, 64-bit, **or** Linux x86-64 with glibc 2.35 or newer (e.g. Ubuntu 22.04+, Fedora 36+, Arch /
@@ -156,6 +147,15 @@ for your display by itself; `frame_pacing=` in `saves\settings.ini` can still fo
 - Your own copy of *Panzer Dragoon Orta* (Europe / PAL)
 - About **7 GB** of free disk space for the first start (the image and its extracted files); about **4 GB** once
   you delete the image yourself (the port never deletes it). **No internet needed:** the compiler ships inside the release zip / AppImage / `.tar.gz`.
+
+| | Windows | Linux | Android |
+|---|---|---|---|
+| System | Windows 10 / 11, 64-bit | x86-64, glibc 2.35+ (e.g. Ubuntu 22.04+, Fedora 36+, Arch / CachyOS) | Android 10+, arm64 |
+| Graphics | Vulkan 1.3 + `VK_KHR_push_descriptor` | Vulkan 1.3 + `VK_KHR_push_descriptor` | Adreno GPU with a Turnip driver, or Vulkan 1.3 |
+| Game | your *Panzer Dragoon Orta* (Europe / PAL) disc image | same | same |
+| Disk space | about 7 GB at the first start, about 4 GB without the image | same | about 7 GB at the first start, about 3.5 GB after it |
+| First start | a few minutes, once | a few minutes, once | about 7-10 minutes, once |
+
 
 ### Supported version
 
@@ -223,6 +223,109 @@ or unpack the new `.tar.gz` and move your `game/`, `media/` and `saves/` into th
 > **Windows warning:** the exe is not signed. **SmartScreen** shows "Windows protected your PC" – click
 > **More info → Run anyway**. **Smart App Control** (Windows 11) blocks unsigned apps completely; the port can only
 > run with Smart App Control turned off.
+
+---
+
+## Features in detail
+
+Click a topic to open it.
+
+<details>
+<summary><b>Native port and rearranged menus</b></summary>
+
+**Native port, no emulator**
+
+- The original Xbox code is translated to C ahead of time and compiled for the PC – no CPU emulation at run time.
+- **Vulkan 1.3** renderer, **SDL3** for window, input and audio, plain **C** code.
+- The game's own sound engine runs on an emulated audio chip, with the game's own effects mix.
+
+**Rearranged menus**
+
+- **Main menu:** CONTINUE, NEW GAME, PANDORA'S BOX, OPTIONS, **EXIT GAME** (asks before it quits). The practice
+  missions moved into OPTIONS.
+- **Pause menu:** CONTINUE, RETRY, **EXIT GAME** (asks with the game's own dialog), SAVE & QUIT, QUIT GAME - aiming
+  and vibration are set in OPTIONS only.
+- New lines are in English in every language; the game's own lines keep their language.
+
+</details>
+
+<details>
+<summary><b>Options menu and RECOMP OPTIONS</b></summary>
+
+**Rearranged options menu**
+
+Everything is set inside the game's own **OPTIONS** menu – no external tool, no overlay. **Y puts the selected line
+back to its default** - only that line. Every change is kept when you leave the menu, also after a restart.
+
+| Entry | What it does |
+|---|---|
+| **PRACTICE** | The game's practice missions (flying, aiming, dragon forms). |
+| **SOUND** | The game's own volumes, and **SPEAKERS**: stereo or 5.1 (the game's own surround mix; applies after a restart, needs a 5.1 output device). |
+| **CONTROLS** | AIMING (normal / inverted), VIBRATION, **BUTTON MAPPING** (keyboard or controller, then remap its buttons) and **MENU BUTTONS** (FIXED: A confirms / B cancels in menus whatever the mapping says - the default; AS MAPPED: menus follow the mapping). |
+| **RECOMP OPTIONS** | All port settings (see below). |
+
+**RECOMP OPTIONS**
+
+Changes are saved immediately. Settings that need a restart are marked, and leaving the menu asks **RESTART NEEDED**.
+
+| Page | Settings |
+|---|---|
+| **Post processing** | The picture settings, all applied at once: **brightness and contrast** (the game's own, now visible on the PC screen), **antialiasing** (off, FXAA (default), SMAA, MSAA 2x, MSAA 4x - MSAA smooths the whole 3D scene), **anisotropic filter** (off up to 16x), **bloom** (off by default; a glow around bright light, not on the console) with a **bloom strength** from 1 to 10, and **upscaling**: bilinear (default) or **AMD FSR 1.0** - with FSR two more lines appear, the **preset** (quality, balanced, performance: the internal resolution) and the **sharpness** (low to max) |
+| **Display** | **Display mode** (borderless (default), fullscreen (exclusive), windowed – window size and position are remembered), **render resolution** (from the original 480 lines up to 5x, e.g. 1080p, 1440p, 4K – independent of the window size; set by the FSR preset while FSR is on), **aspect ratio** (4:3, 16:9, 16:10 or 21:9 – 16:9 is the game's own widescreen mode; 16:10 and 21:9 widen the view further, the HUD moves to the screen edges; never stretched) and **field of view** (original, or wider by +5 up to +30) |
+| **Performance** | **V-Sync**, and three on-screen counters, each on or off: **FPS**, **frame time** (the longest frame of the last half second) and **game speed** (100 % = as fast as the console; it drops when the game stalls). The game runs at its original 60 fps |
+| **Rendering** | **Shader compile**: HYBRID (default - a quick stand-in shader draws until the real one is built, so nothing is left out and nothing waits), WAIT, SKIP or OFF; **shader notice** (a small "building shaders" note in the corner, on by default) |
+| **Language** | System (follows Windows), English, German, French, Spanish, Italian, Japanese (the European disc carries the complete Japanese text) |
+| **Boot animation** | Plays your own intro video before the game, for example the original Xbox boot animation ;) |
+
+**F12** saves a screenshot into `screenshots\`. Frame pacing is no menu line any more: the port picks the best mode
+for your display by itself; `frame_pacing=` in `saves\settings.ini` can still force one (`display+paced`,
+`timer+paced`, ...).
+
+</details>
+
+<details>
+<summary><b>Widescreen (16:9, 16:10, 21:9)</b></summary>
+
+- Panzer Dragoon Orta has its own 16:9 mode; ASPECT RATIO 16:9 switches the game to it - menus included.
+- 16:10 and 21:9 build on it: more of the world at the sides, the HUD (health, gauges, radar) at the screen edges,
+  text lines kept whole. 21:9 takes your monitor's exact ratio (e.g. 3440x1440 or 2560x1080).
+- **No black bars in gameplay, at every aspect ratio:** the console version leaves 16 lines black at the top and
+  the bottom (hidden by the overscan of a CRT TV). Here the 3D fills the whole height instead - you see a bit more
+  of the world above and below, nothing is stretched (#8). Menus and movies keep their own layout.
+- The mouse cursor hides itself over the game window after 2 seconds without movement.
+- The game arranges some screens differently at 4:3 and 16:9 (e.g. the options background: a dense cloud layer at
+  4:3, a large relief with thin clouds at 16:9) - both are the game's own layouts.
+
+</details>
+
+<details>
+<summary><b>Button remapping</b></summary>
+
+- Keyboard and every gamepad (Xbox, PlayStation, Switch, generic) can be remapped per device; identical pads share
+  one mapping.
+- The menus always stay usable with the default layout, so a bad mapping can never lock you out.
+
+</details>
+
+<details>
+<summary><b>Everything in one folder and the built-in installer</b></summary>
+
+**Everything in one folder**
+
+- The port runs from one folder that can be moved or copied anywhere – even to a USB stick.
+- **Nothing is written outside it:** no registry, no AppData, no shortcuts, no temp files left behind.
+
+**Installer built in**
+
+- A small setup window (Windows 95's look on Windows, Windows 2000's on Linux) asks for two things: your disc image
+  and the folder to install into. **Go** builds the game there, the progress in the same window, and then starts it.
+  Quitting during the installation asks first and stops cleanly. Your disc image is only read - it is never changed
+  or deleted, wherever it lies (since v1.2.1 also when you put it into `game\`).
+- The image is checked, extracted and verified; a wrong game or an unsupported version is refused with a clear
+  message.
+- No GPU with Vulkan 1.3? The setup and the game say so at once, with an apology, instead of crashing.
+
+</details>
 
 ---
 
