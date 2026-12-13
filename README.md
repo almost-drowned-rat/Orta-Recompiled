@@ -19,7 +19,6 @@
 <p align="center">
   <a href="#highlights">Highlights</a> ·
   <a href="#play-in-three-steps">Play in three steps</a> ·
-  <a href="#how-it-works">How it works</a> ·
   <a href="#getting-started">Download</a> ·
   <a href="#features-in-detail">Features</a> ·
   <a href="#controls">Controls</a> ·
@@ -68,21 +67,6 @@ settings menu inside the game.
 1. **Download** the build for your system from [Releases](https://github.com/almost-drowned-rat/Orta-Recompiled/releases/latest) (or the [Android app](https://github.com/almost-drowned-rat/Orta-Recompiled-Android/releases/latest)).
 2. **Start it and pick your disc image** - your own *Panzer Dragoon Orta* (Europe / PAL) - and the folder to install into.
 3. **Wait a few minutes once** while your game is built - then play. Every later start goes straight in.
-
-## How it works
-
-```mermaid
-flowchart LR
-    A["Your disc image<br/>(Europe / PAL)"] --> B["Check, extract<br/>and verify"]
-    B --> C["Translate<br/>Xbox code to C"]
-    C --> D["Compile<br/>for your PC"]
-    D --> E["Native Orta<br/>Vulkan + SDL3"]
-```
-
-The original Xbox code is translated to C ahead of time and compiled on your PC at the first start - a few minutes,
-only once; the translator and the compiler ship inside the release, nothing is downloaded. Around the game's own code
-everything is new: the Vulkan renderer, SDL3 for window, input and audio, and the settings menu. Because the game is
-built on your machine from your own disc, neither the game's code nor its data are shipped here.
 
 ---
 
