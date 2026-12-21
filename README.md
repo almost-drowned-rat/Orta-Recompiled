@@ -72,8 +72,8 @@ settings menu inside the game.
 
 ## A benchmark for option-c
 
-This port is first and foremost a **benchmark for option-c**, a branch of my fork of the xboxrecomp toolkit
-([xboxrecomp-option-c](https://github.com/almost-drowned-rat/xboxrecomp-option-c)).
+This port is first and foremost a **benchmark for option-c**, a branch of my fork of the xboxrecomp toolkit,
+today its own toolkit [Option-C](https://github.com/almost-drowned-rat/Option-C) (formerly xboxrecomp-option-c).
 
 **What option-c is:** a change of the toolkit's code model at the root. The lifter (which translates the Xbox code to
 C) used to keep the guest CPU's registers in globals and access the game's state through blanket `volatile` - correct,
@@ -81,7 +81,7 @@ but the compiler could keep almost nothing in host registers. option-c gives eve
 passed to each translated function as a `__restrict` context, without blanket `volatile` (after the model of
 [XboxXBE-Recomp](https://github.com/TGP482/XboxXBE-Recomp), MIT). The result is C code the compiler can really
 optimise. It was only merged after a gate of conformance tests against real x86, a behaviour comparison on a real game
-and micro-benchmarks ([docs/option_c.md](https://github.com/almost-drowned-rat/xboxrecomp-option-c/blob/main/docs/option_c.md)).
+and micro-benchmarks ([docs/option_c.md](https://github.com/almost-drowned-rat/Option-C/blob/main/docs/option_c.md)).
 My earlier port, THPS 2X Recompiled, still runs on the older code model; Panzer Dragoon Orta is the first complete
 game on option-c.
 
@@ -426,7 +426,7 @@ delete the `bind.` lines from `saves\settings.ini`.
 ## Building from source
 
 The release exe is built from this repository and the toolkit
-[xboxrecomp-option-c](https://github.com/almost-drowned-rat/xboxrecomp-option-c); Windows 10/11 x64.
+[Option-C](https://github.com/almost-drowned-rat/Option-C) (the tag `v<version>` of each release); Windows 10/11 x64.
 Folder layout (`tools\paths.ps1`; every path **without spaces**, the compiler and Ninja use them directly):
 
 ```
